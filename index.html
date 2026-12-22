@@ -9,68 +9,116 @@
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#e4e4e4;color:#111;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
 button,select{font-family:inherit;font-weight:bold;color:#111;background:#fff;border:2px solid #111;border-radius:7px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:active{background:#aaa;color:#111}button:focus{outline:2px solid #777}button:disabled{color:#777;border-color:#aaa}
+#stage{position:absolute;overflow:hidden;-webkit-transform-origin:50% 50%;transform-origin:50% 50%}
 #board{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden}
 .seat{position:absolute;overflow:hidden;border:2px solid #111;border-radius:11px;background:white}
 .face{position:absolute;overflow:hidden;text-align:center;-webkit-transform-origin:50% 50%;transform-origin:50% 50%}
-.seat-id{position:absolute;left:8px;top:5px;font-weight:bold;font-size:12px;border:1px solid #333;border-radius:50%;min-width:21px;height:21px;line-height:19px;text-align:center}
+.seat-id{position:absolute;left:8px;top:3px;font-weight:bold;font-size:11px;border:1px solid #555;border-radius:50%;min-width:17px;height:17px;line-height:15px;text-align:center}
 .life-zone{position:absolute;left:7px;right:7px;overflow:hidden}
 .life-value{position:absolute;left:25%;width:50%;top:0;bottom:0;text-align:center;font-weight:bold;letter-spacing:-.05em;white-space:nowrap}
 .life-btn{position:absolute;top:0;bottom:0;width:23%;border:1px solid #111;border-radius:8px;font-size:32px;font-weight:bold;padding:0}
-.minus{left:0;background:#eee}.plus{right:0;background:#111;color:#fff}
-.damage-open{position:absolute;bottom:6px;left:7px;right:7px;width:auto;font-size:13px;border:1px solid #111;white-space:nowrap;padding:0 3px}
+.minus{left:0;background:#f5f5f5}.plus{right:0;background:#ddd;color:#111}
+.damage-open{position:absolute;bottom:4px;left:7px;right:7px;width:auto;font-size:13px;border:1px solid #111;white-space:nowrap;padding:0 3px}
 .danger{background:#111!important;color:white!important}
-#menu{position:absolute;z-index:5;width:34px;height:34px;padding:0;border:2px solid #111;background:#fff;border-radius:50%;font-size:21px;line-height:30px;text-align:center}
+#menu{position:absolute;z-index:5;width:48px;height:32px;padding:4px 10px;border:2px solid #111;background:#fff;border-radius:16px;text-align:center}
+#menu span{display:block;width:20px;height:2px;margin:3px auto;background:#111}
 #overlay{position:absolute;z-index:20;top:0;left:0;right:0;bottom:0;background:#e4e4e4;display:none;overflow:hidden}
 #dialog{position:absolute;background:#fff;border:2px solid #111;border-radius:12px;padding:12px;overflow:auto;-webkit-transform-origin:50% 50%;transform-origin:50% 50%}
 #dialog h1{font-size:21px;margin:0 0 8px;line-height:1.15}#dialog p{font-size:13px;line-height:1.35;margin:5px 0 12px}
 #dialog label{font-size:13px;display:block;font-weight:bold;margin:10px 0 5px}
 .choice{width:100%;min-height:44px;font-size:16px;padding:7px}
 .dialog-button{width:100%;height:43px;margin-top:8px;font-size:15px}
-.primary{background:#111;color:#fff}.row{display:table;width:100%;table-layout:fixed;margin:5px 0}.row>*{display:table-cell;vertical-align:middle}.source{font-size:14px;font-weight:bold}.dnum{text-align:center;font-weight:bold;font-size:23px;width:20%}.dstep{width:19%;height:40px;font-size:24px;padding:0}.source-block{border-bottom:1px solid #aaa;padding:4px 0}.extra{font-size:12px;border:0;text-decoration:underline;padding:4px 0;background:#fff}.hidden{display:none}
+.primary{background:#111;color:#fff}.row{display:table;width:100%;table-layout:fixed;margin:5px 0}.row>*{display:table-cell;vertical-align:middle}.source{font-size:13px;font-weight:bold;overflow-wrap:break-word}.dnum{text-align:center;font-weight:bold;font-size:16px;width:24%;white-space:nowrap}.dstep{width:19%;height:40px;font-size:24px;padding:0}.source-block{border-bottom:1px solid #aaa;padding:4px 0}.extra{font-size:12px;border:0;text-decoration:underline;padding:4px 0;background:#fff}.hidden{display:none}
 .rules{font-size:13px;background:#eee;padding:8px;border-radius:6px;margin-top:10px}
+
+html,body{background:#eee;color:#222}
+.seat{border:1px solid #666;border-radius:6px}
+.seat-id{border:0;background:#eee;border-radius:3px;min-width:18px;line-height:17px}
+.life-zone{border-radius:5px}
+.life-btn{border:1px solid #777;border-radius:5px;font-weight:bold}
+.minus{background:#fafafa}.plus{background:#ededed;color:#111}
+.damage-open{background:#f6f6f6;border:1px solid #aaa;border-radius:5px}
+#menu{border:1px solid #666;border-radius:7px}
+#overlay{background:#eee}#dialog{border:1px solid #666;border-radius:8px}
+button,select{border:1px solid #777}
+.primary{background:#ddd;color:#111}
+.rules{border:1px solid #bbb;background:#fafafa}
 </style>
 </head>
 <body>
+<div id="stage">
 <div id="board" aria-label="Mesa de juego"></div>
-<button id="menu" title="Ajustes" aria-label="Ajustes">&#9881;</button>
+<button id="menu" type="button" title="Ajustes" aria-label="Ajustes"><span></span><span></span><span></span></button>
 <div id="overlay"><div id="dialog" role="dialog" aria-modal="true"></div></div>
+</div>
 <noscript>Activa JavaScript en el navegador para usar el contador.</noscript>
 <script>
 (function(){
 'use strict';
 var formats={pdh:{name:'Pauper Commander',life:30,limit:16},edh:{name:'Commander',life:40,limit:21},normal:{name:'Clásico',life:20,limit:0}};
-var count=4,mode='pdh',lives=[],damage=[],partners=[],cards=[],rects=[],active=null,storageKey='mtg-mesa-kindle-v3';
-var board=document.getElementById('board'),menu=document.getElementById('menu'),overlay=document.getElementById('overlay'),dialog=document.getElementById('dialog');
+var count=4,mode='pdh',side='right',lives=[],damage=[],partners=[],cards=[],rects=[],active=null,storageKey='mtg-mesa-kindle-v3';
+var stage=document.getElementById('stage'),board=document.getElementById('board'),menu=document.getElementById('menu'),overlay=document.getElementById('overlay'),dialog=document.getElementById('dialog');
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.appendChild(document.createTextNode(txt));return e;}
 function setText(e,t){if(e)e.textContent=String(t);}
 function btn(cls,txt,fn,label){var b=el('button',cls,txt);b.type='button';b.onclick=fn;if(label)b.setAttribute('aria-label',label);return b;}
 function fmt(){return formats[mode];}
 function init(){var i,j;lives=[];damage=[];partners=[];for(i=0;i<5;i++){lives[i]=fmt().life;partners[i]=false;damage[i]=[];for(j=0;j<5;j++)damage[i][j]=[0,0];}}
-function save(){try{localStorage.setItem(storageKey,JSON.stringify({count:count,mode:mode,lives:lives,damage:damage,partners:partners}));}catch(e){}}
-function load(){try{var s=JSON.parse(localStorage.getItem(storageKey));if(s&&s.count>=2&&s.count<=5&&formats[s.mode]&&s.lives.length===5&&s.damage.length===5&&s.partners.length===5){count=s.count;mode=s.mode;lives=s.lives;damage=s.damage;partners=s.partners;}}catch(e){}}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({count:count,mode:mode,side:side,lives:lives,damage:damage,partners:partners}));}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(storageKey));if(s&&s.count>=2&&s.count<=5&&formats[s.mode]&&s.lives.length===5&&s.damage.length===5&&s.partners.length===5){count=s.count;mode=s.mode;side=s.side==='left'?'left':'right';lives=s.lives;damage=s.damage;partners=s.partners;}}catch(e){}}
 function highest(i){var m=0,j,k;for(j=0;j<count;j++){if(i===j)continue;for(k=0;k<2;k++)m=Math.max(m,damage[i][j][k]);}return m;}
 function update(i){var c=cards[i],h=highest(i),lim=fmt().limit;if(!c)return;setText(c.value,lives[i]);c.value.style.fontSize=Math.min(c.font,Math.floor(c.numWidth/(Math.max(2,String(lives[i]).length)*0.63)))+'px';c.seat.style.backgroundColor=lives[i]<=0?'#ddd':'#fff';if(c.dmg){setText(c.dmg,(h>=lim?'! ':'')+'DC '+h+' / '+lim);c.dmg.className='damage-open'+(h>=lim?' danger':'');}}
 function life(i,d){lives[i]+=d;update(i);save();}
 function changeDamage(i,j,k,d){var old=damage[i][j][k],next=Math.max(0,old+d);damage[i][j][k]=next;lives[i]-=next-old;update(i);setText(document.getElementById('d'+j+'-'+k),next+' / '+fmt().limit);save();}
 function build(){board.innerHTML='';cards=[];for(var i=0;i<count;i++){(function(n){var seat=el('section','seat'),face=el('div','face'),id=el('div','seat-id',n+1),zone=el('div','life-zone'),val=el('div','life-value');zone.appendChild(btn('life-btn minus','−',function(){life(n,-1);},'Restar vida'));zone.appendChild(val);zone.appendChild(btn('life-btn plus','+',function(){life(n,1);},'Sumar vida'));face.appendChild(id);face.appendChild(zone);var dmg=null;if(fmt().limit){dmg=btn('damage-open','DC',function(){showDamage(n);},'Daño de comandante del asiento '+(n+1));face.appendChild(dmg);}seat.appendChild(face);board.appendChild(seat);cards.push({seat:seat,face:face,id:id,zone:zone,value:val,dmg:dmg,font:50,numWidth:80});})(i);}layout();}
-function viewport(){return {w:document.documentElement.clientWidth||window.innerWidth,h:document.documentElement.clientHeight||window.innerHeight};}
+function rawViewport(){return {w:document.documentElement.clientWidth||window.innerWidth,h:document.documentElement.clientHeight||window.innerHeight};}
+function viewport(){var v=rawViewport();return {w:Math.max(v.w,v.h),h:Math.min(v.w,v.h)};}
 function box(e,x,y,w,h){e.style.left=Math.round(x)+'px';e.style.top=Math.round(y)+'px';e.style.width=Math.max(0,Math.round(w))+'px';e.style.height=Math.max(0,Math.round(h))+'px';}
 function transform(e,a){e.style.webkitTransform='rotate('+a+'deg)';e.style.transform='rotate('+a+'deg)';}
-function layout(){var v=viewport(),W=v.w,H=v.h,g=5,mid=38,w=W-2*g,h=H-2*g,half=(w-g)/2,r=(h-mid)/2,third=(h-mid-g)/3;rects=[];
+function layout(){
+var raw=rawViewport(),v=viewport(),W=v.w,H=v.h,g=5,mid=38,w=W-2*g,h=H-2*g,r=(h-mid)/2;
+rects=[];
+// Keep the game landscape even if the Kindle browser reports a portrait viewport.
+box(stage,(raw.w-W)/2,(raw.h-H)/2,W,H);transform(stage,raw.h>raw.w?90:0);
 function add(x,y,a,b,angle){rects.push({x:x,y:y,w:a,h:b,a:angle});}
-if(count===2){add(g,g,w,r,180);add(g,g+r+mid,w,r,0);}
-if(count===3){add(g,g,w,r,180);add(g,g+r+mid,half,r,0);add(g+half+g,g+r+mid,half,r,0);}
-if(count===4){add(g,g,half,r,180);add(g+half+g,g,half,r,180);add(g,g+r+mid,half,r,0);add(g+half+g,g+r+mid,half,r,0);}
-if(count===5){var top=(h-g-mid)*0.27,side=(h-top-g-mid)/2;add(g,g,w,top,180);add(g,g+top+g,half,side,90);add(g+half+g,g+top+g,half,side,-90);add(g,g+top+g+side+mid,half,side,90);add(g+half+g,g+top+g+side+mid,half,side,-90);r=top+g+side;}
-// With the tablet rotated, keep two-player seats opposing across the long axis.
-if(W>H&&count===2){rects=[];var lr=(w-mid)/2;add(g,g,lr,h,90);add(g+lr+mid,g,lr,h,-90);box(menu,(W-34)/2,(H-34)/2,34,34);}else{box(menu,(W-34)/2,g+r+(mid-34)/2,34,34);}
-for(var i=0;i<cards.length;i++){var c=cards[i],q=rects[i],sw=q.w-4,sh=q.h-4,rot=Math.abs(q.a)===90,fw=rot?sh:sw,fh=rot?sw:sh;box(c.seat,q.x,q.y,q.w,q.h);box(c.face,(sw-fw)/2,(sh-fh)/2,fw,fh);transform(c.face,q.a);var topPad=fh>130?28:23,dh=fmt().limit?Math.min(38,Math.max(28,Math.round(fh*.17))):0,zh=Math.max(28,fh-topPad-dh-12);box(c.zone,7,topPad,fw-14,zh);c.value.style.lineHeight=zh+'px';c.numWidth=(fw-14)*.50;c.font=Math.floor(Math.min(zh*.83,c.numWidth*.77,144));if(c.dmg)c.dmg.style.height=dh+'px';update(i);}
-if(active!==null)positionDialog(active==='settings'?0:rects[active].a);}
+var cx=g,cw=w,sideW=0,sideX=0;
+if(count===3||count===5){
+ sideW=Math.round((w-g)*0.30);cw=w-sideW-g;
+ if(side==='left'){sideX=g;cx=g+sideW+g;}else{sideX=g+cw+g;cx=g;}
+}else if(count===4){
+ sideW=Math.round((w-2*g)*0.23);cx=g+sideW+g;cw=w-2*sideW-2*g;
+}
+if(count===5){
+ var half=(cw-g)/2;
+ add(cx,g,half,r,180);add(cx+half+g,g,half,r,180);
+ add(cx,g+r+mid,half,r,0);add(cx+half+g,g+r+mid,half,r,0);
+}else{
+ add(cx,g,cw,r,180);add(cx,g+r+mid,cw,r,0);
+}
+if(count===3||count===5)add(sideX,g,sideW,h,side==='left'?90:-90);
+if(count===4){add(g,g,sideW,h,90);add(W-g-sideW,g,sideW,h,-90);}
+box(menu,cx+(cw-48)/2,g+r+(mid-32)/2,48,32);
+for(var i=0;i<cards.length;i++){
+ var c=cards[i],q=rects[i],sw=q.w-4,sh=q.h-4,rot=Math.abs(q.a)===90,fw=rot?sh:sw,fh=rot?sw:sh;
+ box(c.seat,q.x,q.y,q.w,q.h);box(c.face,(sw-fw)/2,(sh-fh)/2,fw,fh);transform(c.face,q.a);
+ var topPad=fh>130?26:21,dh=fmt().limit?Math.min(34,Math.max(23,Math.round(fh*.19))):0;
+ var zh=Math.max(16,fh-topPad-dh-9),zw=fw-14;
+ box(c.zone,7,topPad,zw,zh);c.value.style.lineHeight=zh+'px';
+ c.numWidth=zw*.52;c.font=Math.floor(Math.min(zh*.90,c.numWidth*.90,160));
+ c.zone.children[0].style.fontSize=c.zone.children[2].style.fontSize=Math.min(36,Math.max(18,Math.floor(zh*.52)))+'px';
+ if(c.dmg)c.dmg.style.height=dh+'px';update(i);
+}
+if(active!==null)positionDialog(active==='settings'?0:rects[active].a);
+}
 function positionDialog(angle){var v=viewport(),rot=Math.abs(angle)===90,fw=(rot?v.h:v.w)-16,fh=(rot?v.w:v.h)-16;box(dialog,(v.w-fw)/2,(v.h-fh)/2,fw,fh);transform(dialog,angle);}
 function openDialog(which,angle){active=which;dialog.innerHTML='';overlay.style.display='block';positionDialog(angle);}
 function closeDialog(){active=null;overlay.style.display='none';}
 function select(id,options,current){var s=el('select','choice');s.id=id;for(var i=0;i<options.length;i++){var o=el('option','',options[i][1]);o.value=options[i][0];s.appendChild(o);}s.value=current;return s;}
-function showSettings(){openDialog('settings',0);dialog.appendChild(el('h1','','Nueva partida'));dialog.appendChild(el('label','','Jugadores'));var seats=select('seat-count',[[2,'2 jugadores'],[3,'3 jugadores'],[4,'4 jugadores'],[5,'5 jugadores']],count);dialog.appendChild(seats);dialog.appendChild(el('label','','Formato'));var fs=select('format',[['pdh','Pauper Commander'],['edh','Commander'],['normal','Clásico (20 vidas)']],mode);dialog.appendChild(fs);var rules=el('div','rules');function refresh(){var f=formats[fs.value];setText(rules,f.life+' vidas iniciales'+(f.limit?' · '+f.limit+' de daño de un mismo comandante para perder.':''));}fs.onchange=refresh;refresh();dialog.appendChild(rules);dialog.appendChild(btn('dialog-button primary','Empezar / reiniciar',function(){count=parseInt(seats.value,10);mode=fs.value;init();save();closeDialog();build();}));dialog.appendChild(btn('dialog-button','Volver a la partida',closeDialog));}
+function showSettings(){openDialog('settings',0);dialog.appendChild(el('h1','','Nueva partida'));dialog.appendChild(el('label','','Jugadores'));var seats=select('seat-count',[[2,'2 jugadores'],[3,'3 jugadores'],[4,'4 jugadores'],[5,'5 jugadores']],count);dialog.appendChild(seats);
+var sideLabel=el('label','','Asiento lateral'),sideChoice=select('side-choice',[['right','Derecha'],['left','Izquierda']],side);
+dialog.appendChild(sideLabel);dialog.appendChild(sideChoice);
+function toggleSide(){var show=seats.value==='3'||seats.value==='5';sideLabel.style.display=show?'block':'none';sideChoice.style.display=show?'block':'none';}
+seats.onchange=toggleSide;toggleSide();
+dialog.appendChild(el('label','','Formato'));var fs=select('format',[['pdh','Pauper Commander'],['edh','Commander'],['normal','Clásico (20 vidas)']],mode);dialog.appendChild(fs);var rules=el('div','rules');function refresh(){var f=formats[fs.value];setText(rules,f.life+' vidas iniciales'+(f.limit?' · '+f.limit+' de daño de un mismo comandante para perder.':''));}fs.onchange=refresh;refresh();dialog.appendChild(rules);dialog.appendChild(btn('dialog-button primary','Empezar / reiniciar',function(){count=parseInt(seats.value,10);mode=fs.value;side=sideChoice.value;init();save();closeDialog();build();}));dialog.appendChild(btn('dialog-button','Volver a la partida',closeDialog));}
 function showDamage(i){openDialog(i,rects[i].a);dialog.appendChild(el('h1','','Daño de comandante · '+(i+1)));dialog.appendChild(el('p','','Daño de combate recibido. + resta una vida y − la devuelve al corregir. Límite: '+fmt().limit+' por comandante.'));for(var j=0;j<count;j++){if(i===j)continue;(function(source){var block=el('div','source-block');function row(k){var r=el('div','row'),label=el('span','source','Asiento '+(source+1)+(partners[source]?(k?' · B':' · A'):'')),num=el('span','dnum',damage[i][source][k]+' / '+fmt().limit);num.id='d'+source+'-'+k;r.appendChild(label);r.appendChild(btn('dstep','−',function(){changeDamage(i,source,k,-1);}));r.appendChild(num);r.appendChild(btn('dstep','+',function(){changeDamage(i,source,k,1);}));block.appendChild(r);}row(0);if(partners[source])row(1);else block.appendChild(btn('extra','+ Segundo comandante',function(){partners[source]=true;save();showDamage(i);}));dialog.appendChild(block);})(j);}dialog.appendChild(btn('dialog-button primary','Volver',closeDialog));}
 menu.onclick=showSettings;window.onresize=layout;init();load();build();
 })();
