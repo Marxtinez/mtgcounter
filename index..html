@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic - Contador de vidas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f1ed;color:#171717;font-family:Arial,Helvetica,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.brand{font-size:15px;font-weight:bold;letter-spacing:2px}
+.sub{font-size:11px;color:#555;margin-top:4px;letter-spacing:1.5px}
+button,select{font:inherit;border:2px solid #222;border-radius:9px;background:#fff;color:#171717;padding:9px 12px;min-height:42px}
+button{font-weight:bold}
+.settings{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.settings button.active{background:#171717;color:#fff}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.player{background:#fff;border:2px solid #222;border-radius:13px;padding:12px;min-height:215px;display:flex;flex-direction:column}
+.name{width:100%;border:0;border-bottom:1px solid #aaa;border-radius:0;padding:5px 1px;background:transparent;font-size:15px;font-weight:bold}
+.life{text-align:center;font-size:clamp(54px,12vw,82px);font-weight:bold;line-height:1;margin:24px 0;font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto}
+.controls button{height:55px;font-size:27px}
+.minus{background:#eee}.plus{background:#171717;color:#fff}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.hint{font-size:12px;color:#555;line-height:1.4}
+.reset{background:transparent}
+@media(max-width:520px){main{padding:11px}.player{padding:9px;min-height:195px}.life{margin:20px 0}.controls button{height:51px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="brand">MAGIC · LIFE COUNTER</div><div class="sub">CONTADOR DE VIDAS</div></div>
+<button class="reset" id="resetTop">Reiniciar</button>
+</header>
+<section class="settings" id="settings">
+<button class="active" data-count="2">2 jugadores</button>
+<button data-count="3">3 jugadores</button>
+<button data-count="4">4 jugadores</button>
+<select id="starting" aria-label="Vidas iniciales">
+<option value="20">20 vidas</option><option value="40">40 · Commander</option>
+</select>
+</section>
+<section class="players" id="players"></section>
+<footer><div class="hint">Pulsa − o + para cambiar las vidas.<br>Diseñado para tinta electrónica.</div><button class="reset" id="resetBottom">Nueva partida ↻</button></footer>
+</main>
+<script>
+(function(){
+var count=2, start=20, values=[20,20,20,20], names=['Jugador 1','Jugador 2','Jugador 3','Jugador 4'];
+var players=document.getElementById('players'), settings=document.getElementById('settings'), select=document.getElementById('starting');
+function render(){
+ players.innerHTML='';
+ for(var i=0;i<count;i++){
+  var card=document.createElement('div'); card.className='player';
+  var name=document.createElement('input'); name.className='name'; name.value=names[i]; name.setAttribute('aria-label','Nombre del jugador '+(i+1));
+  (function(index){name.onchange=function(){names[index]=name.value;};})(i);
+  var life=document.createElement('div'); life.className='life'; life.appendChild(document.createTextNode(values[i]));
+  var controls=document.createElement('div'); controls.className='controls';
+  var minus=document.createElement('button'); minus.className='minus'; minus.appendChild(document.createTextNode('−')); minus.setAttribute('aria-label','Restar una vida');
+  var plus=document.createElement('button'); plus.className='plus'; plus.appendChild(document.createTextNode('+')); plus.setAttribute('aria-label','Sumar una vida');
+  (function(index,display){minus.onclick=function(){values[index]--;display.innerHTML=values[index];};plus.onclick=function(){values[index]++;display.innerHTML=values[index];};})(i,life);
+  controls.appendChild(minus);controls.appendChild(plus);
+  card.appendChild(name);card.appendChild(life);card.appendChild(controls);players.appendChild(card);
+ }
+}
+function reset(){for(var i=0;i<4;i++){values[i]=start;}render();}
+var buttons=settings.getElementsByTagName('button');
+for(var b=0;b<buttons.length;b++){buttons[b].onclick=function(){count=parseInt(this.getAttribute('data-count'),10);for(var j=0;j<buttons.length;j++){buttons[j].className='';}this.className='active';render();};}
+select.onchange=function(){start=parseInt(select.value,10);reset();};
+document.getElementById('resetTop').onclick=reset;
+document.getElementById('resetBottom').onclick=reset;
+reset();
+})();
+</script>
+</body>
+</html>
